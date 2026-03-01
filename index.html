@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🎓 Escola de Diversão e Conhecimento</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#07070f;color:#fff;font-family:'Nunito',sans-serif;overflow:hidden;touch-action:manipulation}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse at 10% 50%,rgba(255,107,0,.15) 0%,transparent 50%),
+  radial-gradient(ellipse at 90% 50%,rgba(255,230,0,.10) 0%,transparent 50%),
+  radial-gradient(ellipse at 50% 95%,rgba(0,255,136,.08) 0%,transparent 45%);pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background:
+  linear-gradient(rgba(255,230,0,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,230,0,.025) 1px,transparent 1px);
+  background-size:44px 44px;pointer-events:none;z-index:0}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:0;animation:twinkle var(--d,3s) var(--dl,0s) infinite}
+@keyframes twinkle{0%,100%{opacity:0}50%{opacity:var(--op,.5)}}
+.nc{position:fixed;border-radius:50%;pointer-events:none;z-index:0}
+.nc1{top:-80px;left:-80px;width:200px;height:200px;background:radial-gradient(circle,rgba(255,107,0,.22),transparent 70%)}
+.nc2{bottom:-80px;right:-80px;width:200px;height:200px;background:radial-gradient(circle,rgba(255,230,0,.18),transparent 70%)}
+.nc3{top:-40px;right:15%;width:130px;height:130px;background:radial-gradient(circle,rgba(0,255,136,.13),transparent 70%)}
+
+/* SCREENS */
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:1;padding:10px 14px}
+.screen.active{display:flex}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HOME ── */
+.home-inner{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:6px 0}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:clamp(19px,3.5vw,40px);letter-spacing:4px;text-align:center;
+  background:linear-gradient(135deg,#FFE600,#FF6B00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 18px rgba(255,200,0,.5));animation:flicker 6s infinite;line-height:1.1;flex-shrink:0;margin-bottom:9px}
+@keyframes flicker{0%,92%,94%,96%,100%{filter:drop-shadow(0 0 18px rgba(255,200,0,.5))}93%,95%{filter:drop-shadow(0 0 4px rgba(255,200,0,.1))}}
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:680px;overflow-y:auto;flex:1;padding:2px 2px 8px}
+.games-grid::-webkit-scrollbar{width:3px}
+.games-grid::-webkit-scrollbar-thumb{background:rgba(255,230,0,.3);border-radius:2px}
+.game-card{padding:12px 10px 10px;border-radius:15px;border:2px solid;cursor:pointer;text-align:center;
+  transition:transform .17s,box-shadow .17s;background:rgba(255,255,255,.03);-webkit-tap-highlight-color:transparent;
+  animation:slideUp .38s ease both}
+.game-card:nth-child(1){animation-delay:.04s}.game-card:nth-child(2){animation-delay:.08s}
+.game-card:nth-child(3){animation-delay:.12s}.game-card:nth-child(4){animation-delay:.16s}
+.game-card:nth-child(5){animation-delay:.20s}.game-card:nth-child(6){animation-delay:.24s}
+.game-card:nth-child(7){animation-delay:.28s}.game-card:nth-child(8){animation-delay:.32s}
+.game-card:nth-child(9){animation-delay:.36s}.game-card:nth-child(10){animation-delay:.40s}
+.game-card:active{transform:scale(.93)!important}
+.game-card:hover{transform:scale(1.035)}
+.card-emoji{font-size:24px;margin-bottom:4px;display:block}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:1.5px;margin-bottom:3px;line-height:1.1}
+.card-timer{font-size:9px;color:rgba(255,255,255,.35);letter-spacing:1px;text-transform:uppercase}
+.card-count{font-size:9px;color:rgba(255,255,255,.28);margin-top:2px}
+.c-yellow{border-color:rgba(255,230,0,.5)}.c-yellow:hover{box-shadow:0 0 24px rgba(255,230,0,.35)}.c-yellow .card-title{color:#FFE600;text-shadow:0 0 8px rgba(255,230,0,.4)}
+.c-orange{border-color:rgba(255,107,0,.5)}.c-orange:hover{box-shadow:0 0 24px rgba(255,107,0,.35)}.c-orange .card-title{color:#FF6B00;text-shadow:0 0 8px rgba(255,107,0,.4)}
+.c-green{border-color:rgba(0,255,136,.5)}.c-green:hover{box-shadow:0 0 24px rgba(0,255,136,.35)}.c-green .card-title{color:#00FF88;text-shadow:0 0 8px rgba(0,255,136,.4)}
+.c-cyan{border-color:rgba(0,229,255,.5)}.c-cyan:hover{box-shadow:0 0 24px rgba(0,229,255,.35)}.c-cyan .card-title{color:#00E5FF;text-shadow:0 0 8px rgba(0,229,255,.4)}
+.c-red{border-color:rgba(255,51,120,.5)}.c-red:hover{box-shadow:0 0 24px rgba(255,51,120,.35)}.c-red .card-title{color:#FF3378;text-shadow:0 0 8px rgba(255,51,120,.4)}
+
+/* ── BUTTONS ── */
+.btn{padding:9px 18px;border-radius:10px;border:none;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px;cursor:pointer;transition:all .13s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.btn:active{transform:scale(.9)}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.btn-y{background:linear-gradient(135deg,#FFE600,#FF9500);color:#000;box-shadow:0 0 13px rgba(255,200,0,.3)}
+.btn-y:hover:not(:disabled){box-shadow:0 0 24px rgba(255,200,0,.58)}
+.btn-ghost{background:transparent;border:2px solid rgba(255,255,255,.18);color:rgba(255,255,255,.45);font-size:11px;padding:7px 14px}
+.btn-ghost:hover{border-color:rgba(255,255,255,.42);color:#fff}
+.btn-correct{background:linear-gradient(135deg,#00FF88,#00BB66);color:#000;box-shadow:0 0 10px rgba(0,255,136,.25)}
+.btn-wrong{background:linear-gradient(135deg,#FF0044,#BB0033);color:#fff;box-shadow:0 0 10px rgba(255,0,68,.25)}
+.btn-skip{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);color:rgba(255,255,255,.5)}
+
+/* ── QUIZ SCREEN ── */
+.quiz-outer{width:100%;max-width:920px;animation:slideUp .26s ease}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;flex-wrap:wrap;gap:5px}
+.quiz-badge{padding:3px 12px;border-radius:20px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:900;border:1px solid;font-family:'Bebas Neue',sans-serif}
+.score-row{display:flex;gap:10px}
+.score-item{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700}
+.sdot{width:7px;height:7px;border-radius:50%}
+.sdot.c{background:#00FF88;box-shadow:0 0 5px #00FF88}
+.sdot.w{background:#FF0044;box-shadow:0 0 5px #FF0044}
+.sdot.s{background:rgba(255,255,255,.3)}
+.qnav{font-size:11px;color:rgba(255,255,255,.3)}
+
+.quiz-body{display:flex;gap:13px;align-items:flex-start}
+
+/* TIMER */
+.timer-col{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0}
+.timer-ring{width:78px;height:78px;position:relative}
+.timer-ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.tbg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:7}
+.tfg{fill:none;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+.tnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:27px;transition:color .3s,text-shadow .3s}
+.timer-lbl{font-size:8px;color:rgba(255,255,255,.28);letter-spacing:1.5px;text-transform:uppercase}
+
+/* QUIZ CONTENT */
+.quiz-content{flex:1;min-width:0}
+.q-num-lbl{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.q-text{font-size:clamp(13px,2.1vw,19px);font-weight:900;line-height:1.3;color:#fff;margin-bottom:9px}
+
+/* OPTIONS A-E */
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:10px}
+.opt-btn{display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:9px;
+  border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:default;
+  transition:border-color .3s,background .3s,box-shadow .3s;text-align:left;min-height:34px}
+.opt-letter{font-family:'Bebas Neue',sans-serif;font-size:16px;color:rgba(255,255,255,.4);
+  min-width:18px;transition:color .3s}
+.opt-text{font-size:clamp(11px,1.6vw,14px);font-weight:700;color:rgba(255,255,255,.65);line-height:1.2;transition:color .3s}
+.opt-btn.correct{border-color:#00FF88;background:rgba(0,255,136,.12);box-shadow:0 0 14px rgba(0,255,136,.25)}
+.opt-btn.correct .opt-letter{color:#00FF88}
+.opt-btn.correct .opt-text{color:#00FF88}
+.opt-btn.wrong-opt{border-color:rgba(255,0,68,.35);background:rgba(255,0,68,.06)}
+.opt-btn.wrong-opt .opt-letter,.opt-btn.wrong-opt .opt-text{color:rgba(255,100,100,.5)}
+
+/* GROUP */
+.group-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:9px;letter-spacing:2px;text-transform:uppercase;background:rgba(0,229,255,.12);color:#00E5FF;border:1px solid rgba(0,229,255,.28);margin-bottom:5px}
+.challenge-goal{font-size:12px;color:rgba(255,255,255,.48);margin-bottom:9px;line-height:1.45}
+
+/* ANSWER BOX (group) */
+.ans-reveal{background:rgba(255,230,0,.06);border:2px solid rgba(255,230,0,.3);border-radius:10px;padding:9px 12px;margin-bottom:9px;display:none;animation:slideUp .2s ease}
+.ans-reveal.show{display:block}
+.ans-lbl{font-size:9px;color:rgba(255,255,255,.4);letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.ans-val{font-size:clamp(12px,1.8vw,15px);font-weight:900;color:#FFE600;line-height:1.4}
+
+/* REVEAL BTN */
+.btn-reveal{width:100%;margin-bottom:8px;background:rgba(255,230,0,.08);border:2px solid rgba(255,230,0,.3);
+  border-radius:9px;padding:9px;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px;
+  color:#FFE600;cursor:pointer;transition:all .17s;display:block;-webkit-tap-highlight-color:transparent}
+.btn-reveal:hover{background:rgba(255,230,0,.16);box-shadow:0 0 14px rgba(255,230,0,.25)}
+.btn-reveal:active{transform:scale(.95)}
+.btn-reveal.hidden{display:none!important}
+
+.result-btns{display:flex;gap:5px;flex-wrap:wrap}
+.result-btns .btn{flex:1;min-width:72px;font-size:12px;padding:8px 5px}
+
+/* BACK BTN */
+.back-btn{position:fixed;top:7px;left:7px;z-index:100;font-size:10px;padding:5px 10px;border-radius:7px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.42);
+  cursor:pointer;letter-spacing:1px;text-transform:uppercase;font-family:'Nunito',sans-serif;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.back-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.hidden{display:none!important}
+
+/* RESULTS */
+.results-inner{text-align:center;animation:slideUp .28s ease;max-width:500px;width:100%}
+.res-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,5vw,50px);letter-spacing:4px;
+  background:linear-gradient(135deg,#FFE600,#FF6B00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:2px}
+.res-category{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.res-cards{display:flex;gap:10px;justify-content:center;margin-bottom:12px}
+.res-card{padding:12px 15px;border-radius:12px;border:2px solid;text-align:center;min-width:80px}
+.res-card.c{border-color:#00FF88;background:rgba(0,255,136,.08)}
+.res-card.w{border-color:#FF0044;background:rgba(255,0,68,.08)}
+.res-card.s{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+.res-num{font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1}
+.res-card.c .res-num{color:#00FF88;text-shadow:0 0 13px #00FF88}
+.res-card.w .res-num{color:#FF0044;text-shadow:0 0 13px #FF0044}
+.res-card.s .res-num{color:rgba(255,255,255,.35)}
+.res-lbl{font-size:9px;color:rgba(255,255,255,.38);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.res-msg{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:13px;line-height:1.5}
+.res-pct{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#FFE600;text-shadow:0 0 15px rgba(255,230,0,.5);margin-bottom:3px}
+
+/* SPOTIFY */
+#spotifyWrap{position:fixed;bottom:7px;left:50%;z-index:50;width:min(280px,80vw);display:none;border-radius:13px;overflow:visible;transform:translateX(-50%) translateY(20px)}
+#spotifyWrap.visible{display:block;animation:spotIn .38s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes spotIn{from{opacity:0;transform:translateX(-50%) translateY(28px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+#spotifyIframe{border-radius:12px;display:block;border:1px solid rgba(0,255,136,.2)}
+.spot-close{position:absolute;top:-9px;right:-9px;width:21px;height:21px;background:#0d0d1a;
+  border:1px solid rgba(255,255,255,.2);border-radius:50%;color:rgba(255,255,255,.5);font-size:9px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;transition:all .2s}
+.spot-close:hover{background:#FF0044;color:#fff;border-color:#FF0044}
+</style>
+</head>
+<body>
+
+<div class="nc nc1"></div><div class="nc nc2"></div><div class="nc nc3"></div>
+<div class="stars" id="stars"></div>
+
+<button class="back-btn hidden" id="backBtn" onclick="goHome()">← Início</button>
+
+<div id="spotifyWrap">
+  <div class="spot-close" onclick="closeSpotify()">✕</div>
+  <iframe id="spotifyIframe" src=""
+    data-src="https://open.spotify.com/embed/track/1UEzKO9esa9O92sVd6hrYN?utm_source=generator&autoplay=1"
+    width="100%" height="80" frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy"></iframe>
+</div>
+
+<!-- ══ HOME ══ -->
+<div class="screen active" id="screen-home">
+  <div class="home-inner">
+    <div class="logo">🎓 ESCOLA DE DIVERSÃO E CONHECIMENTO</div>
+    <div class="games-grid" id="gamesGrid"></div>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div class="screen" id="screen-quiz">
+  <div class="quiz-outer">
+    <div class="quiz-top">
+      <div class="quiz-badge" id="qBadge"></div>
+      <div class="score-row">
+        <div class="score-item"><div class="sdot c"></div><span id="sc">0</span></div>
+        <div class="score-item"><div class="sdot w"></div><span id="sw">0</span></div>
+        <div class="score-item"><div class="sdot s"></div><span id="ss">0</span></div>
+      </div>
+      <div class="qnav" id="qnav">1/7</div>
+    </div>
+
+    <div class="quiz-body">
+      <div class="timer-col">
+        <div class="timer-ring">
+          <svg viewBox="0 0 100 100">
+            <circle class="tbg" cx="50" cy="50" r="42"/>
+            <circle class="tfg" id="tArc" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="0"/>
+          </svg>
+          <div class="tnum" id="tNum">20</div>
+        </div>
+        <div class="timer-lbl" id="timerLbl">seg</div>
+        <button class="btn btn-y" id="playBtn" onclick="toggleTimer()" style="width:78px;padding:7px 4px;font-size:13px">▶ PLAY</button>
+      </div>
+
+      <div class="quiz-content">
+        <div class="q-num-lbl" id="qNumLbl">PERGUNTA 1</div>
+        <div class="group-badge hidden" id="groupBadge">⚡ DESAFIO EM GRUPO</div>
+        <div class="challenge-goal hidden" id="challengeGoal"></div>
+        <div class="q-text" id="qText"></div>
+
+        <!-- OPTIONS A-E (shown for first 6 categories) -->
+        <div class="options-grid hidden" id="optionsGrid"></div>
+
+        <!-- REVEAL BTN (for group categories) -->
+        <button class="btn-reveal hidden" id="revealBtn" onclick="revealAnswer()">🔍 REVELAR RESPOSTA</button>
+
+        <!-- ANSWER BOX (for group categories) -->
+        <div class="ans-reveal hidden" id="ansBox">
+          <div class="ans-lbl">EXEMPLOS DE RESPOSTA</div>
+          <div class="ans-val" id="ansVal"></div>
+        </div>
+
+        <div class="result-btns">
+          <button class="btn btn-correct" onclick="mark('correct')">✅ ACERTOU</button>
+          <button class="btn btn-wrong" onclick="mark('wrong')">❌ ERROU</button>
+          <button class="btn btn-skip" onclick="mark('skip')">⏭ NÃO RESPONDEU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RESULTS ══ -->
+<div class="screen" id="screen-results">
+  <div class="results-inner">
+    <div class="res-title">🏆 FIM DE JOGO!</div>
+    <div class="res-category" id="resCategory"></div>
+    <div class="res-pct" id="resPct">0%</div>
+    <div class="res-cards">
+      <div class="res-card c"><div class="res-num" id="resC">0</div><div class="res-lbl">Acertos</div></div>
+      <div class="res-card w"><div class="res-num" id="resW">0</div><div class="res-lbl">Erros</div></div>
+      <div class="res-card s"><div class="res-num" id="resS">0</div><div class="res-lbl">Não resp.</div></div>
+    </div>
+    <div class="res-msg" id="resMsg"></div>
+    <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-y" onclick="restartGame()">🔄 JOGAR DE NOVO</button>
+      <button class="btn btn-ghost" onclick="goHome()">🏠 INÍCIO</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* STARS */
+const starsEl=document.getElementById('stars');
+for(let i=0;i<55;i++){const s=document.createElement('div');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--dl:${Math.random()*5}s;--op:${.2+Math.random()*.5}`;starsEl.appendChild(s);}
+
+/* ─── GAME DATA ─── */
+// For questions with options: opts=[A,B,C,D,E], ans=index(0-4)
+// For group questions: group=true, a=string of examples
+const GAMES=[
+{id:'esportes',label:'ESPORTES',emoji:'⚽',color:'#FFE600',cls:'c-yellow',timer:20,
+ qs:[
+  {t:'Qual atleta da natação é o maior medalhista olímpico da história?',
+   opts:['Mark Spitz','Ian Thorpe','Michael Phelps','Ryan Lochte','Caeleb Dressel'],ans:2},
+  {t:'Qual o nome da posição do atleta de vôlei que usa uniforme diferente?',
+   opts:['Levantador','Ponteiro','Central','Líbero','Oposto'],ans:3},
+  {t:'Quantos pontos vale um lance livre no basquete?',
+   opts:['3','2','1','4','0'],ans:2},
+  {t:'No início de uma partida de xadrez, quantos peões estão no tabuleiro?',
+   opts:['8','12','32','20','16'],ans:4},
+  {t:'Qual atleta detém o recorde mundial dos 100m rasos?',
+   opts:['Tyson Gay','Justin Gatlin','Asafa Powell','Yohan Blake','Usain Bolt'],ans:4},
+  {t:'Tour de France é uma competição de qual esporte?',
+   opts:['Atletismo','Triatlo','Natação','Ciclismo','Corrida de Montanha'],ans:3},
+  {t:'Um time de baseball tem quantos jogadores em campo por vez?',
+   opts:['7','11','10','8','9'],ans:4},
+]},
+{id:'onde_fica',label:'ONDE FICA',emoji:'🌍',color:'#FF6B00',cls:'c-orange',timer:20,
+ qs:[
+  {t:'Onde ficam Boston e Chicago?',
+   opts:['Canadá','Reino Unido','Austrália','México','EUA'],ans:4},
+  {t:'Onde ficam Porto e Mafra?',
+   opts:['Espanha','Brasil','Itália','França','Portugal'],ans:4},
+  {t:'Onde ficam San Lorenzo e Luque?',
+   opts:['Bolívia','Argentina','Uruguai','Chile','Paraguai'],ans:4},
+  {t:'Onde ficam Bremen e Dortmund?',
+   opts:['Áustria','Suíça','Holanda','Bélgica','Alemanha'],ans:4},
+  {t:'Onde ficam Xangai e Wuhan?',
+   opts:['Japão','Coreia do Sul','Vietnã','Tailândia','China'],ans:4},
+  {t:'Onde ficam Nagoya e Osaka?',
+   opts:['China','Coreia do Sul','Taiwan','Filipinas','Japão'],ans:4},
+  {t:'Onde ficam Birmingham e Nottingham?',
+   opts:['Irlanda','Escócia','País de Gales','Dinamarca','Inglaterra'],ans:4},
+  {t:'Onde ficam Malmö e Uppsala?',
+   opts:['Noruega','Dinamarca','Finlândia','Islândia','Suécia'],ans:4},
+  {t:'Onde ficam Gizé e Luxor?',
+   opts:['Marrocos','Líbia','Etiópia','Tunísia','Egito'],ans:4},
+  {t:'Onde ficam Guadalajara e Tijuana?',
+   opts:['EUA','Colômbia','Guatemala','Cuba','México'],ans:4},
+  {t:'Onde ficam Rostov e São Petersburgo?',
+   opts:['Ucrânia','Polônia','Cazaquistão','Bielorrússia','Rússia'],ans:4},
+]},
+{id:'astronomia',label:'ASTRONOMIA',emoji:'🔭',color:'#00E5FF',cls:'c-cyan',timer:15,
+ qs:[
+  {t:'Quantos planetas tem o sistema solar?',
+   opts:['7','9','10','12','8'],ans:4},
+  {t:'Quantos planetas do sistema solar começam com a letra M?',
+   opts:['1','3','4','5','2'],ans:4},
+  {t:'Quantos planetas gasosos existem no sistema solar?',
+   opts:['2','3','5','6','4'],ans:4},
+  {t:'Quantas luas tem o planeta Marte?',
+   opts:['0','1','3','4','2'],ans:4},
+  {t:'Quantos minutos a luz do Sol leva para chegar à Terra?',
+   opts:['4','6','12','16','~8'],ans:4},
+  {t:'Quantos planetas do sistema solar possuem anéis?',
+   opts:['1','2','3','5','4'],ans:4},
+  {t:'Quantos planetas têm o ano mais longo que o da Terra?',
+   opts:['3','4','6','7','5'],ans:4},
+  {t:'Quantos planetas têm rotação retrógrada (giram "ao contrário")?',
+   opts:['0','1','3','4','2'],ans:4},
+  {t:'Quantas luas conhecidas tem Júpiter?',
+   opts:['27','53','79','143','95'],ans:4},
+  {t:'Quantos planetas têm diâmetro maior que o da Terra?',
+   opts:['2','3','5','6','4'],ans:4},
+]},
+{id:'numero',label:'TODA RESPOSTA É UM NÚMERO',emoji:'🔢',color:'#00FF88',cls:'c-green',timer:10,
+ qs:[
+  {t:'Quantos países na América do Sul têm o português como língua oficial?',
+   opts:['2','3','4','5','1'],ans:4},
+  {t:'Quantos fusos horários o Brasil usa atualmente?',
+   opts:['2','3','5','6','4'],ans:4},
+  {t:'Quantos oceanos existem na Terra?',
+   opts:['3','4','6','7','5'],ans:4},
+  {t:'Quantos países formam a América do Norte?',
+   opts:['2','4','5','6','3'],ans:4},
+  {t:'Quantos biomas tem o Brasil?',
+   opts:['4','5','7','8','6'],ans:4},
+  {t:'Quantos estados têm os EUA?',
+   opts:['48','49','51','52','50'],ans:4},
+  {t:'Quantas unidades federativas tem o Brasil?',
+   opts:['24','25','26','28','27'],ans:4},
+  {t:'Quantos países compõem o Reino Unido?',
+   opts:['2','3','5','6','4'],ans:4},
+  {t:'Quantos fusos horários a Rússia possui?',
+   opts:['7','9','13','15','11'],ans:4},
+  {t:'Quantos países reconhecidos pela ONU formam a Europa?',
+   opts:['38','47','50','55','44'],ans:4},
+]},
+{id:'letra_g',label:'RESPOSTA COMEÇA COM G',emoji:'🔤',color:'#FFE600',cls:'c-yellow',timer:30,
+ qs:[
+  {t:'Especialidade médica que cuida do sistema digestivo?',
+   opts:['Ginecologia','Geriatria','Gerontologia','Genética','Gastroenterologia'],ans:4},
+  {t:'Instrumento que mede um ângulo ou permite girar um objeto com precisão?',
+   opts:['Gravímetro','Giroscópio','Galvanômetro','Gerador','Goniômetro'],ans:4},
+  {t:'Estreito que separa a Europa da África?',
+   opts:['Golfo Pérsico','Golfo de Aden','Groenlândia','Galípoli','Gibraltar'],ans:4},
+  {t:'País cuja capital é Malabo?',
+   opts:['Gabão','Gâmbia','Gana','Guiné-Bissau','Guiné Equatorial'],ans:4},
+  {t:'Obra famosa de Pablo Picasso retratando os horrores da guerra?',
+   opts:['Grito','Gioconda','Grande Banhista','Garota com Brinco','Guernica'],ans:4},
+  {t:'"Evangelho" em inglês?',
+   opts:['Grace','Gift','Glory','Groove','Gospel'],ans:4},
+  {t:'Tipo de artrite causada pelo acúmulo de ácido úrico?',
+   opts:['Glossite','Gripe','Gastrite','Glaucoma','Gota'],ans:4},
+  {t:'Imperador do Império Mongol?',
+   opts:['Güyük','Galileu','Gulbadin','Gorbachev','Gêngis Khan'],ans:4},
+  {t:'Elemento químico de símbolo "Ge"?',
+   opts:['Gálio','Gadolínio','Glucínio','Grafeno','Germânio'],ans:4},
+  {t:'Crise econômica de 1929, iniciada com a quebra da Bolsa de NY?',
+   opts:['Grande Recessão','Grande Crise','Grande Colapso','Grande Quebra','Grande Depressão'],ans:4},
+]},
+{id:'letra_m',label:'RESPOSTA COMEÇA COM M',emoji:'🔡',color:'#FF6B00',cls:'c-orange',timer:20,
+ qs:[
+  {t:'Planeta do sistema solar (2 opções certas, ambas com M)?',
+   opts:['Marte','Mercúrio','Plutão','Netuno','Marte ou Mercúrio'],ans:4},
+  {t:'Defeito de visão em que objetos distantes aparecem desfocados?',
+   opts:['Megalopsia','Mioplejia','Macroscopia','Metropia','Miopia'],ans:4},
+  {t:'"Talvez" em inglês?',
+   opts:['More','Much','Might','Mostly','Maybe'],ans:4},
+  {t:'Forma de governo com rei ou rainha como chefe de estado?',
+   opts:['Meritocracia','Militarismo','Multipartidarismo','Mesocracia','Monarquia'],ans:4},
+  {t:'Divisão celular que gera duas células-filhas idênticas à mãe?',
+   opts:['Meiose','Metamorfose','Mutação','Morfogênese','Mitose'],ans:4},
+  {t:'Grandeza em quilogramas associada à inércia de um corpo?',
+   opts:['Momento','Metabolismo','Magnetismo','Módulo','Massa'],ans:4},
+  {t:'Jogo de mundo aberto onde o jogador constrói com blocos em 3D?',
+   opts:['Mario','Metroid','Metal Gear','Mortal Kombat','Minecraft'],ans:4},
+  {t:'Conjunto de ossos da mão entre os carpos e as falanges?',
+   opts:['Metatarsos','Meniscos','Maxilares','Mastoides','Metacarpos'],ans:4},
+  {t:'Grupo de mamíferos com bolsa abdominal para os filhotes?',
+   opts:['Monotremados','Mustelídeos','Macacos','Mandibulados','Marsupiais'],ans:4},
+  {t:'Palavra formada por apenas uma sílaba?',
+   opts:['Polissílaba','Paroxítona','Proparoxítona','Oxítona','Monossílaba'],ans:4},
+]},
+{id:'oi_ola',label:'OI/OLÁ EM 10 IDIOMAS',emoji:'🌐',color:'#00E5FF',cls:'c-cyan',timer:30,group:true,
+ qs:[{
+  t:'Nomeie como se diz "Oi" ou "Olá" em 10 idiomas diferentes!',
+  goal:'O grupo tem 30 segundos. Cada pessoa fala uma língua — não vale repetir!',
+  a:'Hello (Inglês) · Hola (Espanhol) · Bonjour (Francês) · Ciao (Italiano) · Hallo (Alemão) · Konnichiwa (Japonês) · Nǐ hǎo (Chinês) · Merhaba (Turco) · Privet (Russo) · Annyeong (Coreano)',
+}]},
+{id:'animais_logo',label:'ANIMAIS EM LOGOTIPOS',emoji:'🐾',color:'#00FF88',cls:'c-green',timer:30,group:true,
+ qs:[{
+  t:'Nomeie 10 marcas famosas que têm animais em seus logotipos!',
+  goal:'O grupo tem 30 segundos. Quem lembrar de mais marcas ganha!',
+  a:'Ferrari (Cavalo) · Lacoste (Crocodilo) · WWF (Panda) · Puma (Puma) · Playboy (Coelho) · Red Bull (Touros) · Dove (Pomba) · MGM (Leão) · Penguin Books (Pinguim) · Twitter/X (Pássaro)',
+}]},
+{id:'frutas_c',label:'FRUTAS/LEGUMES COM C',emoji:'🥕',color:'#FF3378',cls:'c-red',timer:30,group:true,
+ qs:[{
+  t:'Nomeie 10 frutas, legumes ou verduras que começam com a letra C!',
+  goal:'O grupo tem 30 segundos. Vale qualquer fruta, legume ou verdura com C!',
+  a:'Cenoura · Cebola · Couve · Chuchu · Caqui · Carambola · Cereja · Coco · Couve-flor · Cebolinha · Cogumelo · Caju · Cranberry',
+}]},
+{id:'nomes_sem_a',label:'NOMES SEM LETRA A',emoji:'👤',color:'#FFE600',cls:'c-yellow',timer:30,group:true,
+ qs:[{
+  t:'Nomeie 10 nomes de pessoas (masc./fem.) que não tenham a letra A!',
+  goal:'Atenção: NENHUMA letra A no nome! O grupo tem 30 segundos.',
+  a:'Bruno · Felipe · Dino · Luigi · Nicole · Elise · Sophie · Lúcio · Ingrid · Michel · Celso · Boris · Fernão · Otto',
+}]},
+];
+
+const LETTERS=['A','B','C','D','E'];
+
+/* ─── BUILD HOME CARDS ─── */
+const grid=document.getElementById('gamesGrid');
+GAMES.forEach(g=>{
+  const d=document.createElement('div');
+  d.className=`game-card ${g.cls}`;
+  const n=g.qs.length;
+  d.innerHTML=`<span class="card-emoji">${g.emoji}</span><div class="card-title">${g.label}</div><div class="card-timer">⏱ ${g.timer}s${g.group?' · grupo':''}</div><div class="card-count">${n} ${n===1?'desafio':'pergunta'}${n>1?'s':''}</div>`;
+  d.addEventListener('click',()=>startGame(g.id));
+  grid.appendChild(d);
+});
+
+/* ─── STATE ─── */
+let S={gameId:null,qIdx:0,scores:{correct:0,wrong:0,skip:0},timer:20,running:false,iv:null,revealed:false};
+const gm=()=>GAMES.find(x=>x.id===S.gameId);
+
+/* ─── SCREENS ─── */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  document.getElementById('backBtn').classList.toggle('hidden',id==='home');
+}
+function goHome(){
+  clearIv();spotifyStarted=false;
+  const w=document.getElementById('spotifyWrap');w.className='';w.style.display='none';
+  document.getElementById('spotifyIframe').src='';
+  S={gameId:null,qIdx:0,scores:{correct:0,wrong:0,skip:0},timer:20,running:false,iv:null,revealed:false};
+  showScreen('home');
+}
+
+/* ─── SPOTIFY ─── */
+let spotifyStarted=false;
+function startSpotify(){
+  if(spotifyStarted)return;spotifyStarted=true;
+  const w=document.getElementById('spotifyWrap'),f=document.getElementById('spotifyIframe');
+  f.src=f.dataset.src;w.style.display='block';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{w.className='visible';}));
+}
+function closeSpotify(){
+  const w=document.getElementById('spotifyWrap');
+  w.style.cssText='display:block;opacity:0;transition:opacity .28s;left:50%;transform:translateX(-50%) translateY(18px)';
+  setTimeout(()=>{w.style.display='none';w.style.cssText='';},290);
+}
+
+/* ─── START ─── */
+function startGame(id){
+  S.gameId=id;S.qIdx=0;S.scores={correct:0,wrong:0,skip:0};S.revealed=false;
+  showScreen('quiz');render();startSpotify();
+}
+function restartGame(){startGame(S.gameId);}
+
+/* ─── RENDER ─── */
+function render(){
+  const g=gm(),q=g.qs[S.qIdx],total=g.qs.length,isGrp=!!g.group;
+
+  // badge
+  const b=document.getElementById('qBadge');
+  b.textContent=`${g.emoji} ${g.label}`;
+  b.style.color=g.color;b.style.borderColor=g.color+'40';b.style.background=g.color+'12';
+
+  // scores & nav
+  document.getElementById('sc').textContent=S.scores.correct;
+  document.getElementById('sw').textContent=S.scores.wrong;
+  document.getElementById('ss').textContent=S.scores.skip;
+  document.getElementById('qnav').textContent=`${S.qIdx+1}/${total}`;
+  document.getElementById('qNumLbl').textContent=isGrp?'DESAFIO':`PERGUNTA ${S.qIdx+1}`;
+
+  // group UI
+  const gb=document.getElementById('groupBadge'),cg=document.getElementById('challengeGoal');
+  if(isGrp&&q.goal){gb.classList.remove('hidden');cg.classList.remove('hidden');cg.textContent=q.goal;}
+  else{gb.classList.add('hidden');cg.classList.add('hidden');}
+
+  document.getElementById('qText').textContent=q.t;
+
+  // OPTIONS (multiple choice) vs GROUP
+  const og=document.getElementById('optionsGrid');
+  const rb=document.getElementById('revealBtn');
+  const ab=document.getElementById('ansBox');
+
+  if(!isGrp){
+    // Build A-E options
+    og.classList.remove('hidden');og.innerHTML='';
+    q.opts.forEach((opt,i)=>{
+      const div=document.createElement('div');
+      div.className='opt-btn';div.id='opt'+i;
+      div.innerHTML=`<span class="opt-letter">${LETTERS[i]}</span><span class="opt-text">${opt}</span>`;
+      og.appendChild(div);
+    });
+    rb.classList.add('hidden');
+    ab.classList.remove('show');ab.classList.add('hidden');
+  } else {
+    og.classList.add('hidden');og.innerHTML='';
+    rb.classList.remove('hidden');
+    ab.classList.remove('show');ab.classList.add('hidden');
+    document.getElementById('ansVal').textContent=q.a||'';
+  }
+
+  // timer
+  S.revealed=false;
+  clearIv();S.running=false;S.timer=g.timer;
+  updTimer(g.timer,g.timer);
+  const pb=document.getElementById('playBtn');
+  pb.textContent='▶ PLAY';pb.disabled=false;
+  document.getElementById('timerLbl').textContent=`${g.timer}s`;
+}
+
+/* ─── REVEAL ─── */
+function revealAnswer(){
+  if(S.revealed)return;S.revealed=true;
+  const g=gm(),q=g.qs[S.qIdx],isGrp=!!g.group;
+  if(!isGrp){
+    // Highlight correct option, dim others
+    q.opts.forEach((_,i)=>{
+      const el=document.getElementById('opt'+i);if(!el)return;
+      if(i===q.ans)el.classList.add('correct');
+      else el.classList.add('wrong-opt');
+    });
+  } else {
+    document.getElementById('revealBtn').classList.add('hidden');
+    const ab=document.getElementById('ansBox');
+    ab.classList.remove('hidden');ab.classList.add('show');
+  }
+}
+
+/* ─── TIMER ─── */
+function toggleTimer(){
+  if(S.running){clearIv();document.getElementById('playBtn').textContent='▶ PLAY';}
+  else{
+    S.running=true;document.getElementById('playBtn').textContent='⏸ PAUSE';
+    const max=gm().timer;
+    S.iv=setInterval(()=>{S.timer--;updTimer(S.timer,max);if(S.timer<=0){clearIv();timerEnd();}},1000);
+  }
+}
+function clearIv(){if(S.iv){clearInterval(S.iv);S.iv=null;}S.running=false;}
+function timerEnd(){
+  document.getElementById('playBtn').textContent='⏱ TEMPO!';
+  document.getElementById('playBtn').disabled=true;
+  revealAnswer();
+}
+const CIRC=264;
+function updTimer(t,max){
+  const arc=document.getElementById('tArc'),num=document.getElementById('tNum');
+  arc.style.strokeDashoffset=CIRC-Math.max(0,t/max)*CIRC;
+  num.textContent=Math.max(0,t);
+  const col=t<=Math.floor(max*.25)?'#FF0044':t<=Math.floor(max*.5)?'#FF6B00':'#FFE600';
+  arc.style.stroke=col;num.style.color=col;num.style.textShadow=`0 0 12px ${col}`;
+}
+
+/* ─── MARK ─── */
+function mark(r){
+  clearIv();revealAnswer();
+  S.scores[r]++;S.qIdx++;
+  if(S.qIdx>=gm().qs.length)setTimeout(showResults,380);
+  else render();
+}
+
+/* ─── RESULTS ─── */
+function showResults(){
+  const g=gm(),total=g.qs.length,pct=Math.round(S.scores.correct/total*100);
+  document.getElementById('resCategory').textContent=`${g.emoji} ${g.label}`;
+  document.getElementById('resPct').textContent=pct+'%';
+  document.getElementById('resC').textContent=S.scores.correct;
+  document.getElementById('resW').textContent=S.scores.wrong;
+  document.getElementById('resS').textContent=S.scores.skip;
+  const msgs=[[100,'PERFEITO! Lenda absoluta! 🏆🔥'],[80,'Excelente! Expert confirmado! 🌟'],[60,'Muito bom! Continue assim! 💪'],[40,'Tente de novo — você consegue! 😅'],[0,'Hora de estudar mais! 😬']];
+  document.getElementById('resMsg').textContent=msgs.find(m=>pct>=m[0])[1];
+  showScreen('results');
+}
+</script>
+</body>
+</html>
